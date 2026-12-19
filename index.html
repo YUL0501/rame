@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RAME. Character Ticket Studio</title>
+<title>MEMENTO NAME TAG</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
 :root{color-scheme:dark;--bg:#111216;--panel:#1b1d23;--line:#30333c;--muted:#9295a1;--white:#f5f4f1;--pink:#ff4f91}
@@ -24,7 +24,7 @@
 @media(max-width:560px){.wrap{padding:22px 14px 45px}.top{padding:0 16px}.top small{font-size:9px}.stage{padding:12px;min-height:300px}.preview-wrap{min-height:230px;padding:14px 4px}.ticket{width:700px;max-width:none}.zoom input{width:65px}}
 </style></head>
 <body>
-<header class="top"><div class="logo">RAME<span>.</span></div><small>CHARACTER TICKET STUDIO　/　01</small></header>
+<header class="top"><div class="logo">MEMENTO<span>.</span></div><small>CHARACTER TICKET STUDIO　/　01</small></header>
 <main class="wrap">
 <div class="intro"><div><div class="eyebrow">MAKE YOUR OWN ARCHIVE</div><h1>Character Ticket Studio</h1><p>캐릭터를 업로드하고, 색과 타이포그래피를 조합해 나만의 티켓을 만들어보세요.</p></div><div class="version">CREATIVE TOOL · BETA 01</div></div>
 <div class="studio">
@@ -50,10 +50,10 @@
 <section class="stage">
 <div class="stagebar"><div class="section-head"><span><b>LIVE</b>　TICKET PREVIEW</span></div><label class="zoom">ZOOM <input id="zoomInput" type="range" min="70" max="130" value="100"><span id="zoomValue">100%</span></label></div>
 <div class="preview-wrap"><div class="ticket" id="ticket">
-<div class="ticket-bgword" id="bgword">RAME</div><div class="accent-shape"></div>
+<div class="ticket-bgword" id="bgword">MEMENTO</div><div class="accent-shape"></div>
 <div class="art" id="art"><div class="art-empty" id="emptyArt">UPLOAD<br>YOUR CHARACTER</div><img id="characterImg" alt="캐릭터 미리보기" hidden></div>
-<div class="copy"><div class="micro">RAME.　/　CHARACTER ARCHIVE</div><div><div class="name" id="previewTitle">YOUR CHARACTER</div><div class="sub" id="previewSubtitle">A STORY YET TO BE TOLD</div></div><div class="desc" id="previewDesc">A little fragment of a story, preserved in this ticket.</div><div class="tags" id="previewTags"><span class="tag">CHARACTER</span><span class="tag">ARCHIVE</span><span class="tag">ORIGINAL</span></div><div class="micro">ONE CHARACTER · ONE STORY</div></div>
-<div class="stub"><div class="micro">NO.</div><div class="num" id="previewNumber">001</div><div class="serial" id="previewAge">AGE UNKNOWN</div><div class="barcode"></div><div class="micro">RAME / 01</div></div>
+<div class="copy"><div class="micro">MEMENTO　/　CHARACTER ARCHIVE</div><div><div class="name" id="previewTitle">YOUR CHARACTER</div><div class="sub" id="previewSubtitle">A STORY YET TO BE TOLD</div></div><div class="desc" id="previewDesc">A little fragment of a story, preserved in this ticket.</div><div class="tags" id="previewTags"><span class="tag">CHARACTER</span><span class="tag">ARCHIVE</span><span class="tag">ORIGINAL</span></div><div class="micro">ONE CHARACTER · ONE STORY</div></div>
+<div class="stub"><div class="micro">NO.</div><div class="num" id="previewNumber">001</div><div class="serial" id="previewAge">AGE UNKNOWN</div><div class="barcode"></div><div class="micro">MEMENTO / 01</div></div>
 </div></div>
 <div class="stagefoot"><span>HORIZONTAL TICKET · SCALLOPED EDGE</span><span>PREVIEW IS RESPONSIVE</span></div>
 </section></div></main>
@@ -71,17 +71,17 @@ function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fil
 function drawTicket(){return new Promise(resolve=>{const W=1800,H=800,paper=$('paperColor').value,ink=$('inkColor').value,accent=$('accentColor').value,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='rgba(0,0,0,0)';x.clearRect(0,0,W,H);x.fillStyle=paper;rounded(x,0,0,W,H,8);
 x.globalCompositeOperation='destination-out';for(let y=36;y<H;y+=72){x.beginPath();x.arc(0,y,18,0,Math.PI*2);x.fill();x.beginPath();x.arc(W,y,18,0,Math.PI*2);x.fill()}x.globalCompositeOperation='source-over';
 x.save();x.fillStyle=accent;x.globalAlpha=.22;x.transform(1,0,-.25,1,0,0);x.fillRect(1280,-100,420,1000);x.restore();
-x.fillStyle=ink;x.globalAlpha=.09;x.font='900 260px sans-serif';x.fillText('RAME',1160,230);x.globalAlpha=1;
+x.fillStyle=ink;x.globalAlpha=.09;x.font='900 260px sans-serif';x.fillText('MEMENTO',1160,230);x.globalAlpha=1;
 const pad=78,artX=70,artY=72,artW=490,artH=656;
 x.save();x.beginPath();x.rect(artX,artY,artW,artH);x.clip();
 if(imageUrl){const img=new Image();img.onload=()=>{x.save();x.translate(flipped?artX+artW:artX,artY);if(flipped)x.scale(-1,1);let scale=Math.max(artW/img.width,artH/img.height),iw=img.width*scale,ih=img.height*scale;x.filter=$('filterSelect').value;x.drawImage(img,(artW-iw)/2,(artH-ih)/2,iw,ih);x.restore();finish()};img.onerror=finish;img.src=imageUrl}else{x.fillStyle='#c8b8c2';x.fillRect(artX,artY,artW,artH);x.fillStyle='#514653';x.font='24px monospace';x.fillText('UPLOAD YOUR CHARACTER',artX+35,artY+330);finish()}
-function finish(){x.restore();x.fillStyle=ink;x.font='500 22px monospace';x.fillText('RAME. / CHARACTER ARCHIVE',620,115);
+function finish(){x.restore();x.fillStyle=ink;x.font='500 22px monospace';x.fillText('MEMENTO / CHARACTER ARCHIVE',620,115);
 let title=$('titleInput').value||'UNTITLED';let fs= Math.min(116,Math.max(54,900/title.length));x.font='900 '+fs+'px sans-serif';x.fillText(title,620,330,930);x.font='italic 42px Georgia';x.fillText($('subtitleInput').value,625,405,900);
 x.font='28px sans-serif';wrapText(x,$('descInput').value,625,510,850,42);
 x.font='500 20px monospace';x.fillText($('tagInput').value.toUpperCase(),625,680,900);x.font='500 20px monospace';x.fillText('ONE CHARACTER · ONE STORY',625,740);
-x.strokeStyle=ink;x.globalAlpha=.7;x.setLineDash([8,10]);x.beginPath();x.moveTo(1580,65);x.lineTo(1580,735);x.stroke();x.setLineDash([]);x.globalAlpha=1;x.textAlign='center';x.font='22px monospace';x.fillText('NO.',1685,125);x.font='900 82px sans-serif';x.fillText($('numberInput').value||'001',1685,300);x.save();x.translate(1685,490);x.rotate(-Math.PI/2);x.font='26px monospace';x.fillText('AGE '+($('ageInput').value||'UNKNOWN'),0,0);x.restore();for(let i=0;i<45;i++){let xx=1625+i*2.6;x.fillStyle=ink;x.fillRect(xx,635,(i%4===0?4:2),65)}x.font='18px monospace';x.fillText('RAME / 01',1685,750);resolve(c)}
+x.strokeStyle=ink;x.globalAlpha=.7;x.setLineDash([8,10]);x.beginPath();x.moveTo(1580,65);x.lineTo(1580,735);x.stroke();x.setLineDash([]);x.globalAlpha=1;x.textAlign='center';x.font='22px monospace';x.fillText('NO.',1685,125);x.font='900 82px sans-serif';x.fillText($('numberInput').value||'001',1685,300);x.save();x.translate(1685,490);x.rotate(-Math.PI/2);x.font='26px monospace';x.fillText('AGE '+($('ageInput').value||'UNKNOWN'),0,0);x.restore();for(let i=0;i<45;i++){let xx=1625+i*2.6;x.fillStyle=ink;x.fillRect(xx,635,(i%4===0?4:2),65)}x.font='18px monospace';x.fillText('MEMENTO / 01',1685,750);resolve(c)}
 });}
 function wrapText(ctx,text,x,y,maxWidth,lineHeight){let words=text.split(' '),line='';for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+' ';y+=lineHeight}else line=test}ctx.fillText(line,x,y)}
-$('saveBtn').onclick=async()=>{const btn=$('saveBtn');btn.textContent='생성 중...';btn.disabled=true;try{const canvas=await drawTicket();const a=document.createElement('a');a.download='RAME-character-ticket.png';a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('이미지 저장에 실패했어요. 다시 시도해 주세요.')}finally{btn.textContent='↓ PNG 이미지 저장';btn.disabled=false}};
+$('saveBtn').onclick=async()=>{const btn=$('saveBtn');btn.textContent='생성 중...';btn.disabled=true;try{const canvas=await drawTicket();const a=document.createElement('a');a.download='MEMENTO-character-ticket.png';a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('이미지 저장에 실패했어요. 다시 시도해 주세요.')}finally{btn.textContent='↓ PNG 이미지 저장';btn.disabled=false}};
 update();
 </script></body></html>
