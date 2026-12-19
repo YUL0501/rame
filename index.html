@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAME. Character Ticket Studio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+:root{color-scheme:dark;--bg:#111216;--panel:#1b1d23;--line:#30333c;--muted:#9295a1;--white:#f5f4f1;--pink:#ff4f91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f3f0;font-family:'DM Sans',sans-serif;min-height:100vh}
+.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 4vw;position:sticky;top:0;background:#111216ed;backdrop-filter:blur(16px);z-index:5}
+.logo{font-weight:900;letter-spacing:.16em;font-size:22px}.logo span{color:var(--pink)}.top small{font:11px 'DM Mono';letter-spacing:.12em;color:var(--muted)}
+.wrap{max-width:1500px;margin:auto;padding:34px 4vw 70px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.eyebrow{font:11px 'DM Mono';letter-spacing:.18em;color:var(--pink)}h1{font-size:clamp(28px,4vw,46px);line-height:1;margin:10px 0 8px;letter-spacing:-.05em}.intro p{margin:0;color:var(--muted);font-size:13px}.version{font:10px 'DM Mono';color:#858894;border:1px solid var(--line);padding:9px 12px;border-radius:30px;white-space:nowrap}
+.studio{display:grid;grid-template-columns:340px minmax(0,1fr);gap:22px;align-items:start}.controls,.stage{background:var(--panel);border:1px solid var(--line);border-radius:18px}.controls{padding:20px;display:flex;flex-direction:column;gap:18px}.section-head{display:flex;align-items:center;justify-content:space-between;font:11px 'DM Mono';letter-spacing:.13em;color:#c7c8ce;margin-bottom:12px}.section-head b{color:var(--pink);font-weight:500}.field{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.field label{font-size:11px;color:#aeb0ba}.field input,.field textarea,.field select{width:100%;background:#121419;border:1px solid #343741;border-radius:9px;color:#f6f4f2;padding:10px 11px;font:12px 'DM Sans';outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--pink)}.field textarea{resize:vertical;min-height:62px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.colorbox{background:#121419;border:1px solid #343741;border-radius:9px;padding:8px;display:flex;align-items:center;gap:7px;font-size:10px;color:#b8bac3}.colorbox input{width:24px;height:24px;padding:0;border:0;background:none}.upload{border:1px dashed #555965;background:#15171d;border-radius:12px;padding:17px;text-align:center;cursor:pointer;color:#bfc0c8;font-size:12px}.upload:hover{border-color:var(--pink)}.upload strong{display:block;font-size:13px;color:white;margin-bottom:4px}.upload small{color:var(--muted);font-size:10px}.btnrow{display:flex;gap:8px}.btn{border:1px solid #3a3d47;border-radius:9px;background:#242730;color:#f3f2ef;padding:10px 12px;font:600 11px 'DM Sans';cursor:pointer}.btn:hover{border-color:#888}.btn.primary{background:var(--pink);border-color:var(--pink);color:#171016}.btn.wide{flex:1}.stage{padding:22px;min-height:540px;display:flex;flex-direction:column;gap:18px;overflow:hidden}.stagebar{display:flex;justify-content:space-between;align-items:center;gap:12px}.stagebar .section-head{margin:0}.zoom{display:flex;align-items:center;gap:8px;color:var(--muted);font:10px 'DM Mono'}.zoom input{width:90px;accent-color:var(--pink)}.preview-wrap{flex:1;min-height:390px;display:flex;align-items:center;justify-content:center;padding:26px 10px;background:radial-gradient(ellipse at center,#292b34 0%,#1b1d23 68%);border-radius:13px;overflow:auto}
+.ticket{--paper:#f6dce5;--ink:#251923;--accent:#e83e7d;position:relative;width:min(100%,900px);aspect-ratio:2.25/1;background:var(--paper);color:var(--ink);overflow:hidden;display:grid;grid-template-columns:31% 1fr 13%;padding:3.2%;gap:2%;box-shadow:0 22px 60px #0008;transform:scale(var(--zoom,1));transform-origin:center;flex-shrink:0;isolation:isolate}
+.ticket:before,.ticket:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 0 18px,transparent 8px,var(--paper) 8.7px) left top/16px 36px repeat-y,radial-gradient(circle at 100% 18px,transparent 8px,var(--paper) 8.7px) right top/16px 36px repeat-y;mix-blend-mode:normal}
+.ticket:after{inset:0;border:1px solid #0002;opacity:.4}
+.ticket-bgword{position:absolute;right:13%;top:-15%;font-size:clamp(65px,13vw,150px);font-weight:900;letter-spacing:-.09em;opacity:.11;white-space:nowrap;pointer-events:none;z-index:0}
+.art{position:relative;z-index:1;overflow:hidden;background:#b9a9b5;min-width:0}.art img{width:100%;height:100%;object-fit:cover;display:block;filter:var(--filter,none)}.art-empty{height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#4b4350;font:10px 'DM Mono';padding:10px;background:repeating-linear-gradient(135deg,#d3c4cc,#d3c4cc 8px,#c9b9c3 8px,#c9b9c3 16px)}
+.copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:1% 0}.micro{font:clamp(7px,.8vw,10px) 'DM Mono';letter-spacing:.14em;text-transform:uppercase;opacity:.75}.name{font-weight:900;font-size:clamp(24px,5vw,62px);line-height:.88;letter-spacing:-.065em;overflow-wrap:anywhere;text-transform:uppercase}.sub{font:clamp(10px,1.35vw,17px) 'Playfair Display',serif;font-style:italic;margin-top:8px}.desc{font-size:clamp(8px,1vw,12px);line-height:1.4;max-width:95%;opacity:.85;white-space:pre-wrap;overflow-wrap:anywhere}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{border:1px solid currentColor;border-radius:30px;padding:4px 8px;font:clamp(6px,.7vw,9px) 'DM Mono';text-transform:uppercase}
+.stub{z-index:2;position:relative;border-left:1px dashed color-mix(in srgb,var(--ink) 55%,transparent);padding-left:13%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;min-width:0}.stub .serial{font:clamp(9px,1.3vw,15px) 'DM Mono';writing-mode:vertical-rl;letter-spacing:.12em}.stub .num{font-weight:900;font-size:clamp(18px,3vw,34px);writing-mode:vertical-rl}.barcode{height:32%;width:100%;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px);opacity:.85}
+.ticket .accent-shape{position:absolute;z-index:0;width:33%;height:130%;right:13%;top:-15%;background:var(--accent);opacity:.22;transform:skew(-18deg)}
+.stagefoot{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font:10px 'DM Mono'}
+@media(max-width:900px){.studio{grid-template-columns:1fr}.controls{order:2}.stage{order:1}.preview-wrap{min-height:300px}.intro{align-items:start;flex-direction:column}.version{display:none}}
+@media(max-width:560px){.wrap{padding:22px 14px 45px}.top{padding:0 16px}.top small{font-size:9px}.stage{padding:12px;min-height:300px}.preview-wrap{min-height:230px;padding:14px 4px}.ticket{width:700px;max-width:none}.zoom input{width:65px}}
+</style></head>
+<body>
+<header class="top"><div class="logo">RAME<span>.</span></div><small>CHARACTER TICKET STUDIO　/　01</small></header>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">MAKE YOUR OWN ARCHIVE</div><h1>Character Ticket Studio</h1><p>캐릭터를 업로드하고, 색과 타이포그래피를 조합해 나만의 티켓을 만들어보세요.</p></div><div class="version">CREATIVE TOOL · BETA 01</div></div>
+<div class="studio">
+<aside class="controls">
+<section><div class="section-head"><span><b>01</b>　CHARACTER IMAGE</span><span>UPLOAD</span></div>
+<label class="upload" for="imageInput"><strong>＋ 이미지 파일 첨부</strong><small>PNG / JPG / WEBP · 내 기기에서 선택</small></label><input id="imageInput" type="file" accept="image/*" hidden>
+<div class="btnrow" style="margin-top:9px"><button class="btn wide" id="removeImage">이미지 제거</button><button class="btn wide" id="flipImage">좌우 반전</button></div></section>
+<section><div class="section-head"><span><b>02</b>　TEXT & PROFILE</span><span>EDIT</span></div>
+<div class="field"><label>메인 타이틀</label><input id="titleInput" value="YOUR CHARACTER"></div>
+<div class="field"><label>서브 타이틀 / 영문 이름</label><input id="subtitleInput" value="A STORY YET TO BE TOLD"></div>
+<div class="two"><div class="field"><label>나이</label><input id="ageInput" value="UNKNOWN"></div><div class="field"><label>번호</label><input id="numberInput" value="001"></div></div>
+<div class="field"><label>소개 문구</label><textarea id="descInput">A little fragment of a story, preserved in this ticket.</textarea></div>
+<div class="field"><label>하단 태그</label><input id="tagInput" value="CHARACTER, ARCHIVE, ORIGINAL"></div>
+</section>
+<section><div class="section-head"><span><b>03</b>　COLOR SYSTEM</span><span>CUSTOM</span></div>
+<div class="colors"><label class="colorbox">배경<input type="color" id="paperColor" value="#f6dce5"></label><label class="colorbox">글자<input type="color" id="inkColor" value="#251923"></label><label class="colorbox">포인트<input type="color" id="accentColor" value="#e83e7d"></label></div>
+</section>
+<section><div class="section-head"><span><b>04</b>　IMAGE FILTER</span><span>FX</span></div>
+<div class="field"><label>사진 필터</label><select id="filterSelect"><option value="none">Original · 원본</option><option value="grayscale(1)">Mono · 흑백</option><option value="sepia(.75) contrast(1.1)">Vintage · 빈티지</option><option value="saturate(1.6) contrast(1.08)">Vivid · 선명하게</option><option value="contrast(1.35) brightness(.9)">Dramatic · 대비</option><option value="hue-rotate(35deg) saturate(1.2)">Shift · 색조 변경</option><option value="brightness(1.16) saturate(.72)">Soft · 부드럽게</option><option value="invert(.85) hue-rotate(180deg)">Negative · 반전</option></select></div>
+</section>
+<div class="btnrow"><button class="btn wide" id="resetBtn">초기화</button><button class="btn primary wide" id="saveBtn">↓ PNG 이미지 저장</button></div>
+</aside>
+<section class="stage">
+<div class="stagebar"><div class="section-head"><span><b>LIVE</b>　TICKET PREVIEW</span></div><label class="zoom">ZOOM <input id="zoomInput" type="range" min="70" max="130" value="100"><span id="zoomValue">100%</span></label></div>
+<div class="preview-wrap"><div class="ticket" id="ticket">
+<div class="ticket-bgword" id="bgword">RAME</div><div class="accent-shape"></div>
+<div class="art" id="art"><div class="art-empty" id="emptyArt">UPLOAD<br>YOUR CHARACTER</div><img id="characterImg" alt="캐릭터 미리보기" hidden></div>
+<div class="copy"><div class="micro">RAME.　/　CHARACTER ARCHIVE</div><div><div class="name" id="previewTitle">YOUR CHARACTER</div><div class="sub" id="previewSubtitle">A STORY YET TO BE TOLD</div></div><div class="desc" id="previewDesc">A little fragment of a story, preserved in this ticket.</div><div class="tags" id="previewTags"><span class="tag">CHARACTER</span><span class="tag">ARCHIVE</span><span class="tag">ORIGINAL</span></div><div class="micro">ONE CHARACTER · ONE STORY</div></div>
+<div class="stub"><div class="micro">NO.</div><div class="num" id="previewNumber">001</div><div class="serial" id="previewAge">AGE UNKNOWN</div><div class="barcode"></div><div class="micro">RAME / 01</div></div>
+</div></div>
+<div class="stagefoot"><span>HORIZONTAL TICKET · SCALLOPED EDGE</span><span>PREVIEW IS RESPONSIVE</span></div>
+</section></div></main>
+<script>
+const $=id=>document.getElementById(id);let imageUrl=null,flipped=false;
+const fields=['titleInput','subtitleInput','ageInput','numberInput','descInput','tagInput'];
+function update(){ $('previewTitle').textContent=$('titleInput').value||'UNTITLED';$('previewSubtitle').textContent=$('subtitleInput').value;$('previewAge').textContent='AGE '+($('ageInput').value||'UNKNOWN');$('previewNumber').textContent=$('numberInput').value||'001';$('previewDesc').textContent=$('descInput').value;$('previewTags').innerHTML='';$('tagInput').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,5).forEach(t=>{let s=document.createElement('span');s.className='tag';s.textContent=t;$('previewTags').append(s)});$('ticket').style.setProperty('--paper',$('paperColor').value);$('ticket').style.setProperty('--ink',$('inkColor').value);$('ticket').style.setProperty('--accent',$('accentColor').value);$('characterImg').style.filter=$('filterSelect').value;$('characterImg').style.transform=flipped?'scaleX(-1)':'none';}
+fields.forEach(id=>$(id).addEventListener('input',update));['paperColor','inkColor','accentColor','filterSelect'].forEach(id=>$(id).addEventListener('input',update));
+$('imageInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=URL.createObjectURL(f);$('characterImg').src=imageUrl;$('characterImg').hidden=false;$('emptyArt').hidden=true;});
+$('removeImage').onclick=()=>{$('characterImg').hidden=true;$('emptyArt').hidden=false;$('imageInput').value='';if(imageUrl)URL.revokeObjectURL(imageUrl);imageUrl=null};
+$('flipImage').onclick=()=>{flipped=!flipped;update()};
+$('zoomInput').oninput=e=>{$('ticket').style.setProperty('--zoom',e.target.value/100);$('zoomValue').textContent=e.target.value+'%'};
+$('resetBtn').onclick=()=>{if(!confirm('모든 편집 내용을 초기화할까요?'))return;fields.forEach(id=>$(id).value=({titleInput:'YOUR CHARACTER',subtitleInput:'A STORY YET TO BE TOLD',ageInput:'UNKNOWN',numberInput:'001',descInput:'A little fragment of a story, preserved in this ticket.',tagInput:'CHARACTER, ARCHIVE, ORIGINAL'})[id]);$('paperColor').value='#f6dce5';$('inkColor').value='#251923';$('accentColor').value='#e83e7d';$('filterSelect').value='none';flipped=false;$('removeImage').click();update()};
+function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawTicket(){return new Promise(resolve=>{const W=1800,H=800,paper=$('paperColor').value,ink=$('inkColor').value,accent=$('accentColor').value,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='rgba(0,0,0,0)';x.clearRect(0,0,W,H);x.fillStyle=paper;rounded(x,0,0,W,H,8);
+x.globalCompositeOperation='destination-out';for(let y=36;y<H;y+=72){x.beginPath();x.arc(0,y,18,0,Math.PI*2);x.fill();x.beginPath();x.arc(W,y,18,0,Math.PI*2);x.fill()}x.globalCompositeOperation='source-over';
+x.save();x.fillStyle=accent;x.globalAlpha=.22;x.transform(1,0,-.25,1,0,0);x.fillRect(1280,-100,420,1000);x.restore();
+x.fillStyle=ink;x.globalAlpha=.09;x.font='900 260px sans-serif';x.fillText('RAME',1160,230);x.globalAlpha=1;
+const pad=78,artX=70,artY=72,artW=490,artH=656;
+x.save();x.beginPath();x.rect(artX,artY,artW,artH);x.clip();
+if(imageUrl){const img=new Image();img.onload=()=>{x.save();x.translate(flipped?artX+artW:artX,artY);if(flipped)x.scale(-1,1);let scale=Math.max(artW/img.width,artH/img.height),iw=img.width*scale,ih=img.height*scale;x.filter=$('filterSelect').value;x.drawImage(img,(artW-iw)/2,(artH-ih)/2,iw,ih);x.restore();finish()};img.onerror=finish;img.src=imageUrl}else{x.fillStyle='#c8b8c2';x.fillRect(artX,artY,artW,artH);x.fillStyle='#514653';x.font='24px monospace';x.fillText('UPLOAD YOUR CHARACTER',artX+35,artY+330);finish()}
+function finish(){x.restore();x.fillStyle=ink;x.font='500 22px monospace';x.fillText('RAME. / CHARACTER ARCHIVE',620,115);
+let title=$('titleInput').value||'UNTITLED';let fs= Math.min(116,Math.max(54,900/title.length));x.font='900 '+fs+'px sans-serif';x.fillText(title,620,330,930);x.font='italic 42px Georgia';x.fillText($('subtitleInput').value,625,405,900);
+x.font='28px sans-serif';wrapText(x,$('descInput').value,625,510,850,42);
+x.font='500 20px monospace';x.fillText($('tagInput').value.toUpperCase(),625,680,900);x.font='500 20px monospace';x.fillText('ONE CHARACTER · ONE STORY',625,740);
+x.strokeStyle=ink;x.globalAlpha=.7;x.setLineDash([8,10]);x.beginPath();x.moveTo(1580,65);x.lineTo(1580,735);x.stroke();x.setLineDash([]);x.globalAlpha=1;x.textAlign='center';x.font='22px monospace';x.fillText('NO.',1685,125);x.font='900 82px sans-serif';x.fillText($('numberInput').value||'001',1685,300);x.save();x.translate(1685,490);x.rotate(-Math.PI/2);x.font='26px monospace';x.fillText('AGE '+($('ageInput').value||'UNKNOWN'),0,0);x.restore();for(let i=0;i<45;i++){let xx=1625+i*2.6;x.fillStyle=ink;x.fillRect(xx,635,(i%4===0?4:2),65)}x.font='18px monospace';x.fillText('RAME / 01',1685,750);resolve(c)}
+});}
+function wrapText(ctx,text,x,y,maxWidth,lineHeight){let words=text.split(' '),line='';for(let n=0;n<words.length;n++){let test=line+words[n]+' ';if(ctx.measureText(test).width>maxWidth&&n>0){ctx.fillText(line,x,y);line=words[n]+' ';y+=lineHeight}else line=test}ctx.fillText(line,x,y)}
+$('saveBtn').onclick=async()=>{const btn=$('saveBtn');btn.textContent='생성 중...';btn.disabled=true;try{const canvas=await drawTicket();const a=document.createElement('a');a.download='RAME-character-ticket.png';a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('이미지 저장에 실패했어요. 다시 시도해 주세요.')}finally{btn.textContent='↓ PNG 이미지 저장';btn.disabled=false}};
+update();
+</script></body></html>
