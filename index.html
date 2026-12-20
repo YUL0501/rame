@@ -84,6 +84,11 @@ input[type=range]{width:100%;accent-color:var(--pt)}
 <label>이미지 영역 너비 <b id="wv">62%</b></label><input type="range" id="aw" min="30" max="85" value="62">
 <label>사진 필터</label>
 <select id="flt"><option value="none">원본</option><option value="grayscale(1)">흑백</option><option value="sepia(.75) contrast(1.1)">빈티지</option><option value="saturate(1.6) contrast(1.08)">선명하게</option><option value="contrast(1.35) brightness(.9)">대비 강하게</option><option value="brightness(1.16) saturate(.72)">부드럽게</option></select>
+<label>필터 강도 <b id="fiv">100%</b></label><input type="range" id="fi" min="0" max="100" value="100">
+<label>밝기 <b id="fbv">100%</b></label><input type="range" id="fbr" min="50" max="150" value="100">
+<label>대비 <b id="fcv">100%</b></label><input type="range" id="fco" min="50" max="200" value="100">
+<label>채도 <b id="fsv">100%</b></label><input type="range" id="fsa" min="0" max="200" value="100">
+<button class="btn" id="fr" style="margin-top:8px;width:100%;flex:none">필터 초기화</button>
 <h2>배경 이미지 · 필터</h2>
 <label class="up" id="bgup"><b>배경 사진 선택</b><span>없으면 캐릭터 이미지로 배경을 만들어요</span><input type="file" id="bgfile" accept="image/*"></label>
 <div class="row"><button class="btn" id="bgrm">배경 사진 제거</button></div>
@@ -158,15 +163,15 @@ F.forEach((f,i)=>['f1','f2','f3'].forEach(s=>{const o=document.createElement('op
 const P=[['레드','#f3ebe2','#2a2a30','#b3123b','#2b2b31'],['애시드','#d6da3c','#17171b','#23233a','#1d1d22'],['블루','#2f7de1','#ffffff','#f6ee3d','#12172b'],['레트로','#f6ecd2','#c8321f','#2d8fd0','#c8321f']];
 P.forEach(p=>{const b=document.createElement('button');b.textContent=p[0];b.style.background=p[1];b.style.color=p[2];b.onclick=()=>{$('cp').value=p[1];$('ci').value=p[2];$('ca').value=p[3];$('cd').value=p[4];$('cn').value=p[3];$('cf').value=p[3];upd()};$('presets').append(b)});
 let s=7;const q=$('qr');for(let i=0;i<225;i++){s=(s*9301+49297)%233280;const x=i%15,y=Math.floor(i/15);const fd=(a,b)=>x>=a&&x<a+5&&y>=b&&y<b+5;let on=s/233280>.5;if(fd(0,0)||fd(10,0)||fd(0,10)){const ex=(x%10)%5,ey=(y%10)%5;on=ex==0||ex==4||ey==0||ey==4||(ex==2&&ey==2)}const e=document.createElement('i');if(!on)e.className='o';q.append(e)}
-function bake(){if(!src)return;const c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(src.width,src.height));c.width=src.width*k;c.height=src.height*k;const x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);const f=$('flt').value;if(f!='none'){const im=x.getImageData(0,0,c.width,c.height),d=im.data,fs=f.split(') ').map(p=>{const q=p.replace(')','').split('(');return[q[0],+q[1]]});
-for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];for(const[n,a]of fs){
+function bake(){lab();if(!src)return;const c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(src.width,src.height));c.width=src.width*k;c.height=src.height*k;const x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);const f=$('flt').value,I=$('fi').value/100,BR=$('fbr').value/100,CO=$('fco').value/100,SA=$('fsa').value/100;if(f!='none'||BR!=1||CO!=1||SA!=1){const im=x.getImageData(0,0,c.width,c.height),d=im.data,fs=f=='none'?[]:f.split(') ').map(p=>{const q=p.replace(')','').split('(');return[q[0],+q[1]]});
+for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];const r0=r,g0=g,b0=b;for(const[n,a]of fs){
 if(n=='grayscale'){const l=.2126*r+.7152*g+.0722*b;r+=(l-r)*a;g+=(l-g)*a;b+=(l-b)*a}
 else if(n=='sepia'){const R=.393*r+.769*g+.189*b,G=.349*r+.686*g+.168*b,B=.272*r+.534*g+.131*b;r+=(R-r)*a;g+=(G-g)*a;b+=(B-b)*a}
 else if(n=='saturate'){const l=.2126*r+.7152*g+.0722*b;r=l+(r-l)*a;g=l+(g-l)*a;b=l+(b-l)*a}
 else if(n=='contrast'){r=(r-128)*a+128;g=(g-128)*a+128;b=(b-128)*a+128}
 else if(n=='brightness'){r*=a;g*=a;b*=a}
 r=Math.min(255,Math.max(0,r));g=Math.min(255,Math.max(0,g));b=Math.min(255,Math.max(0,b))}
-d[i]=r;d[i+1]=g;d[i+2]=b}x.putImageData(im,0,0)}
+r=r0+(r-r0)*I;g=g0+(g-g0)*I;b=b0+(b-b0)*I;r*=BR;g*=BR;b*=BR;r=(r-128)*CO+128;g=(g-128)*CO+128;b=(b-128)*CO+128;const l=.2126*r+.7152*g+.0722*b;r=l+(r-l)*SA;g=l+(g-l)*SA;b=l+(b-l)*SA;d[i]=Math.min(255,Math.max(0,r));d[i+1]=Math.min(255,Math.max(0,g));d[i+2]=Math.min(255,Math.max(0,b))}x.putImageData(im,0,0)}
 $('img').src=c.toDataURL('image/png')}
 function load(f){if(!f||!f.type.startsWith('image/'))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{src=im;bake();qb();qp();$('img').hidden=false;$('empty').hidden=true};im.src=r.result};r.readAsDataURL(f)}
 $('file').addEventListener('change',e=>{load(e.target.files[0]);e.target.value=''});
@@ -182,7 +187,9 @@ $('tags').innerHTML='';$('tagIn').value.split(',').map(x=>x.trim()).filter(Boole
 bk();$('vtx').textContent=$('vt').value;$('b1').textContent=$('b2').textContent=$('band').value;
 const z=$('zoom').value/100;$('zv').textContent=Math.round(z*100)+'%';$('wv').textContent=$('aw').value+'%';$('art').style.width=$('aw').value+'%';
 $('img').style.transform='translate('+$('px').value+'%,'+$('py').value+'%) scale('+(flipped?-z:z)+','+z+')';fit()}
-$('flt').addEventListener('input',bake);
+function lab(){$('fiv').textContent=$('fi').value+'%';$('fbv').textContent=$('fbr').value+'%';$('fcv').textContent=$('fco').value+'%';$('fsv').textContent=$('fsa').value+'%'}
+let bt2;['flt','fi','fbr','fco','fsa'].forEach(i=>$(i).addEventListener('input',()=>{lab();clearTimeout(bt2);bt2=setTimeout(bake,60)}));
+$('fr').onclick=()=>{['fi','fbr','fco','fsa'].forEach(i=>$(i).value=100);$('flt').value='none';bake();qp()};
 ['f1','f2','f3'].forEach(i=>$(i).addEventListener('input',()=>document.fonts.load('40px '+F[$(i).value][1]).then(upd)));
 document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type!='file')e.addEventListener('input',upd)});
 function fit(){const k=Math.min(1,$('view').clientWidth/1000);$('scaler').style.transform='scale('+k+')';$('view').style.height=$('frame').offsetHeight*k+'px'}
