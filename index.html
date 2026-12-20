@@ -31,9 +31,9 @@ input[type=range]{width:100%;accent-color:var(--pt)}
 .up input{position:absolute;width:1px;height:1px;opacity:0}
 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cols label{margin:0;text-align:center;font-size:11px}.cols input{width:100%;height:34px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none}
 .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.presets button{height:34px;border:1px solid var(--line);border-radius:6px;cursor:pointer;font:700 11px 'Noto Sans KR'}
-.stage{min-width:0}.view{overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff;position:relative}
+.stage{min-width:0;position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0}.view{overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#fff;position:relative}
 #scaler{transform-origin:top left;width:1000px}
-#frame{width:1000px;height:460px;background:#fff;padding:20px}
+#frame{width:1000px;height:auto;background:#fff;padding:20px}
 /* ticket */
 #ticket{--paper:#f3ebe2;--ink:#2a2a30;--accent:#b3123b;--dark:#2b2b31;position:relative;width:960px;height:420px;display:flex;background:var(--paper);overflow:hidden;font-family:'Noto Sans KR',sans-serif;color:var(--ink)}
 .sc{position:absolute;top:0;bottom:0;width:24px;z-index:9}
@@ -176,14 +176,14 @@ $('img').style.transform='translate('+$('px').value+'%,'+$('py').value+'%) scale
 $('flt').addEventListener('input',bake);
 ['f1','f2','f3'].forEach(i=>$(i).addEventListener('input',()=>document.fonts.load('40px '+F[$(i).value][1]).then(upd)));
 document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type!='file')e.addEventListener('input',upd)});
-function fit(){const k=Math.min(1,$('view').clientWidth/1000);$('scaler').style.transform='scale('+k+')';$('view').style.height=460*k+'px'}
+function fit(){const k=Math.min(1,$('view').clientWidth/1000);$('scaler').style.transform='scale('+k+')';$('view').style.height=$('frame').offsetHeight*k+'px'}
 addEventListener('resize',fit);
 $('save').onclick=async()=>{const b=$('save');b.textContent='만드는 중...';b.disabled=true;const sc=$('scaler');const old=sc.style.transform;sc.style.transform='none';try{await document.fonts.ready;const c=await html2canvas($('frame'),{scale:2,backgroundColor:'#ffffff',useCORS:true});const u=c.toDataURL('image/png');$('out').src=u;$('dl').href=u;$('modal').classList.add('on')}catch(e){alert('저장 이미지를 만들지 못했어요. 다시 시도해 주세요.')}sc.style.transform=old;b.textContent='PNG 저장';b.disabled=false};
 let bt;function qb(){$('bzv').textContent=$('bz').value+'%';clearTimeout(bt);bt=setTimeout(bakeBg,120)}
 ['bgm','bz','bx','by','bd','ca','cp','cf'].forEach(i=>$(i).addEventListener('input',qb));
 $('bo').addEventListener('input',()=>{$('bgimg').style.opacity=$('bo').value/100;$('bov').textContent=$('bo').value+'%'});
 function bakeBg(){const S=bgSrc||src,m=$('bgm').value,im=$('bgimg');$('ticket').classList.toggle('bgon',!!S&&(m!='off'||!!bgSrc));if(!S||(m=='off'&&!bgSrc)){im.hidden=true;return}
-const W=1620,H=840,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+const mm=document.querySelector('.main'),W=mm.offsetWidth*2,H=mm.offsetHeight*2,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
 const z=$('bz').value/100,k=Math.max(W/S.width,H/S.height)*z,iw=S.width*k,ih=S.height*k,ox=(W-iw)/2+$('bx').value*W/100,oy=(H-ih)/2+$('by').value*H/100;
 if(m=='off'){x.drawImage(S,ox,oy,iw,ih);im.src=c.toDataURL('image/png');im.style.opacity=$('bo').value/100;im.hidden=false;return}
 const t=document.createElement('canvas');t.width=W;t.height=H;const tx=t.getContext('2d');tx.fillStyle='#fff';tx.fillRect(0,0,W,H);tx.drawImage(S,ox,oy,iw,ih);
@@ -199,7 +199,7 @@ $('bgrm').onclick=()=>{bgSrc=null;$('bgm').value='half';$('bz').value=220;bakeBg
 $('co').addEventListener('input',()=>{$('img').style.opacity=$('co').value/100;$('cov').textContent=$('co').value+'%'});
 function setT(t){tgt=t;$('dc').classList.toggle('pri',t=='c');$('dbg').classList.toggle('pri',t=='b')}$('dc').onclick=()=>setT('c');$('dbg').onclick=()=>setT('b');
 $('ticket').addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,a:+$(tgt=='c'?'px':'bx').value,b:+$(tgt=='c'?'py':'by').value};$('ticket').setPointerCapture(e.pointerId);$('ticket').style.cursor='grabbing'});
-$('ticket').addEventListener('pointermove',e=>{if(!drag)return;const k=Math.min(1,$('view').clientWidth/1000),dx=(e.clientX-drag.x)/k,dy=(e.clientY-drag.y)/k,c=tgt=='c',ax=c?$('art').offsetWidth:810,ay=c?$('art').offsetHeight:420,cl=v=>{const L=c?100:250;return Math.max(-L,Math.min(L,Math.round(v)))};$(c?'px':'bx').value=cl(drag.a+dx/ax*100);$(c?'py':'by').value=cl(drag.b+dy/ay*100);if(c)upd();else if(!busy){busy=1;setTimeout(()=>{bakeBg();busy=0},60)}});
+$('ticket').addEventListener('pointermove',e=>{if(!drag)return;const k=Math.min(1,$('view').clientWidth/1000),dx=(e.clientX-drag.x)/k,dy=(e.clientY-drag.y)/k,c=tgt=='c',ax=c?$('art').offsetWidth:document.querySelector('.main').offsetWidth,ay=c?$('art').offsetHeight:document.querySelector('.main').offsetHeight,cl=v=>{const L=c?100:250;return Math.max(-L,Math.min(L,Math.round(v)))};$(c?'px':'bx').value=cl(drag.a+dx/ax*100);$(c?'py':'by').value=cl(drag.b+dy/ay*100);if(c)upd();else if(!busy){busy=1;setTimeout(()=>{bakeBg();busy=0},60)}});
 ['pointerup','pointercancel'].forEach(n=>$('ticket').addEventListener(n,()=>{drag=null;qp();$('ticket').style.cursor='grab'}));
 let st;function qs(){clearTimeout(st);st=setTimeout(bakeSh,60)}
 function bakeSh(){const im=$('bigshadow'),b=$('bigname');if($('shm').value=='off'){im.hidden=true;return}
@@ -248,7 +248,7 @@ function redo(){clearTimeout(ht);push();if(hi<HS.length-1)go(hi+1)}
 $('undo').onclick=undo;$('redo').onclick=redo;
 ['input','change'].forEach(n=>document.addEventListener(n,qp));
 document.addEventListener('keydown',e=>{const a=document.activeElement;if(a&&(a.tagName=='TEXTAREA'||(a.tagName=='INPUT'&&a.type=='text')))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='z'){e.preventDefault();e.shiftKey?redo():undo()}});
-function side(r){$('ticket').classList.toggle('right',r);$('sl').classList.toggle('pri',!r);$('sr').classList.toggle('pri',r)}$('sl').onclick=()=>side(false);$('sr').onclick=()=>side(true);
+function side(m){const t=$('ticket').classList;t.toggle('right',m=='r');$('sl').classList.toggle('pri',m=='l');$('sr').classList.toggle('pri',m=='r');fit();qb()}$('sl').onclick=()=>side('l');$('sr').onclick=()=>side('r');
 $('close').onclick=()=>$('modal').classList.remove('on');
 document.fonts&&document.fonts.ready.then(upd);upd();push();
 </script>
