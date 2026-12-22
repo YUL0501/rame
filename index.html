@@ -57,10 +57,10 @@ input[type=range]{width:100%;accent-color:var(--pt)}
 .art{position:absolute;right:0;top:34px;bottom:34px;width:62%;overflow:hidden;z-index:2;border-left:4px solid var(--ink)}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .art .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:700 15px 'Noto Sans KR';color:var(--ink);opacity:.55;background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(128,128,128,.18) 12px 24px)}
-.info{position:absolute;left:15px;bottom:50px;z-index:4;max-width:42%}
+.info{position:absolute;left:15px;right:20px;bottom:50px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}
 #subtitle{display:inline-block;font:italic 900 34px/1.1 'Playfair Display',serif;color:var(--paper);background:var(--dark);padding:4px 14px 6px;transform:skew(-6deg)}
 #desc{margin:12px 0 10px;font-size:14px;line-height:1.5;white-space:pre-wrap;background:var(--paper);padding:6px 8px;display:inline-block}
-#tags{display:flex;gap:6px;flex-wrap:wrap}#tags span{background:var(--ink);color:var(--paper);border-radius:20px;padding:4px 12px;font:700 12px 'Noto Sans KR'}
+#tags{margin-top:16px;max-width:45%;display:flex;gap:6px;flex-wrap:wrap}#tags span{background:var(--ink);color:var(--paper);border-radius:20px;padding:4px 12px;font:700 12px 'Noto Sans KR'}
 .stars{position:absolute;right:26px;bottom:48px;z-index:6;font-size:34px;color:var(--paper);text-shadow:-2px 0 var(--ink),2px 0 var(--ink),0 -2px var(--ink),0 2px var(--ink);letter-spacing:6px}
 .num{position:absolute;right:30px;top:48px;z-index:6;font:900 30px 'Playfair Display',serif;color:var(--paper);background:var(--accent);padding:2px 12px;border:3px solid var(--ink)}
 .hint{margin-top:8px;color:var(--muted);font-size:12px}
@@ -122,11 +122,12 @@ input[type=range]{width:100%;accent-color:var(--pt)}
 <label>바코드 숫자</label><input type="text" id="no" value="02"><input type="hidden" id="vt" value="">
 <label>위/아래 띠 글자</label><input type="text" id="band" value="LIVE HOUSE TICKET">
 <label>큰 이름 색</label><input type="color" id="cn" value="#b3123b" style="width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:6px;background:none">
+<label>서브 이름 색</label><div class="cols" style="grid-template-columns:1fr 1fr"><label>글자색<input type="color" id="csub" value="#f3ebe2"></label><label>바탕색<input type="color" id="csbg" value="#2b2b31"></label></div>
 <label>큰 이름 하프톤 그림자</label><select id="shm"><option value="on" selected>켜기</option><option value="off">끄기</option></select>
 <label>그림자 색</label><input type="color" id="csh" value="#2b2b31" style="width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:6px;background:none">
 <label>그림자 거리</label><input type="range" id="shd" min="0" max="40" value="14">
-<label>서브 이름과 태그 간격 <b id="sgv">16px</b></label><input type="range" id="sgap" min="0" max="60" value="16">
-<label>서브 · 태그 세로 위치 (아래 여백) <b id="ibv">50px</b></label><input type="range" id="ibt" min="20" max="250" value="50">
+<label>글자 놓을 쪽</label><div class="two" style="grid-template-columns:repeat(3,1fr)"><div><label>큰 이름</label><select id="an"><option value="l">왼쪽</option><option value="r">오른쪽</option></select></div><div><label>서브 이름</label><select id="as"><option value="l">왼쪽</option><option value="r">오른쪽</option></select></div><div><label>태그</label><select id="at"><option value="l">왼쪽</option><option value="r">오른쪽</option></select></div></div>
+<label>큰 이름 세로 위치 <b id="nyv">0</b></label><input type="range" id="ny" min="-60" max="300" value="0">
 <h2>폰트 · 글자 크기</h2>
 <label>큰 이름 폰트</label><select id="f1"></select>
 <label>큰 이름 크기 <b id="s1v">100%</b></label><input type="range" id="s1" min="40" max="220" value="100">
@@ -149,9 +150,9 @@ input[type=range]{width:100%;accent-color:var(--pt)}
 <div class="band t"><span id="b1">LIVE HOUSE TICKET</span><span>★ ★ ★</span></div>
 <img id="bgimg" alt="" hidden><img id="bigshadow" alt="" hidden><div id="bigname">FREODORE</div>
 <div class="art" id="art"><div class="empty" id="empty">이미지를<br>올려주세요</div><img id="img" alt="" hidden></div>
-<div id="decos"></div><div class="info"><div id="subtitle">Freodore Aven</div><br><div id="desc"></div><div id="tags"></div></div>
+<div id="decos"></div><div class="info"><div id="subtitle">Freodore Aven</div><div id="desc"></div><div id="tags"></div></div>
 
-<div class="stars">✦✦</div>
+<div class="stars" id="stars">✦✦</div>
 <div class="band b"><span id="b2">LIVE HOUSE TICKET</span><span>ONE CHARACTER, ONE STORY</span></div>
 </div></div></div></div></div>
 <div class="row"><button class="btn pri" id="dc">드래그: 캐릭터 이동</button><button class="btn" id="dbg">드래그: 배경 이동</button></div>
@@ -163,7 +164,7 @@ const $=i=>document.getElementById(i);let src=null,flipped=false;
 const F=[['Playfair Display · 세리프',"'Playfair Display',serif",900],['Noto Sans KR · 고딕',"'Noto Sans KR',sans-serif",900],['Black Han Sans · 검은고딕',"'Black Han Sans',sans-serif",400],['Do Hyeon · 도현',"'Do Hyeon',sans-serif",400],['Jua · 주아',"'Jua',sans-serif",400],['Noto Serif KR · 명조',"'Noto Serif KR',serif",900],['Bebas Neue · 좁은 영문',"'Bebas Neue',sans-serif",400],['Anton · 굵은 영문',"'Anton',sans-serif",400]];
 F.forEach((f,i)=>['f1','f2','f3'].forEach(s=>{const o=document.createElement('option');o.value=i;o.textContent=f[0];$(s).append(o)}));$('f3').value=1;
 const P=[['레드','#f3ebe2','#2a2a30','#b3123b','#2b2b31'],['애시드','#d6da3c','#17171b','#23233a','#1d1d22'],['블루','#2f7de1','#ffffff','#f6ee3d','#12172b'],['레트로','#f6ecd2','#c8321f','#2d8fd0','#c8321f']];
-P.forEach(p=>{const b=document.createElement('button');b.textContent=p[0];b.style.background=p[1];b.style.color=p[2];b.onclick=()=>{$('cp').value=p[1];$('ci').value=p[2];$('ca').value=p[3];$('cd').value=p[4];$('cn').value=p[3];$('cf').value=p[3];upd()};$('presets').append(b)});
+P.forEach(p=>{const b=document.createElement('button');b.textContent=p[0];b.style.background=p[1];b.style.color=p[2];b.onclick=()=>{$('cp').value=p[1];$('ci').value=p[2];$('ca').value=p[3];$('cd').value=p[4];$('cn').value=p[3];$('cf').value=p[3];$('csub').value=p[1];$('csbg').value=p[4];upd()};$('presets').append(b)});
 let s=7;const q=$('qr');for(let i=0;i<225;i++){s=(s*9301+49297)%233280;const x=i%15,y=Math.floor(i/15);const fd=(a,b)=>x>=a&&x<a+5&&y>=b&&y<b+5;let on=s/233280>.5;if(fd(0,0)||fd(10,0)||fd(0,10)){const ex=(x%10)%5,ey=(y%10)%5;on=ex==0||ex==4||ey==0||ey==4||(ex==2&&ey==2)}const e=document.createElement('i');if(!on)e.className='o';q.append(e)}
 function bake(){lab();if(!src)return;const c=document.createElement('canvas'),k=Math.min(1,1600/Math.max(src.width,src.height));c.width=src.width*k;c.height=src.height*k;const x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);const f=$('flt').value,I=$('fi').value/100,BR=$('fbr').value/100,CO=$('fco').value/100,SA=$('fsa').value/100;if(f!='none'||BR!=1||CO!=1||SA!=1){const im=x.getImageData(0,0,c.width,c.height),d=im.data,fs=f=='none'?[]:f.split(') ').map(p=>{const q=p.replace(')','').split('(');return[q[0],+q[1]]});
 for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];const r0=r,g0=g,b0=b;for(const[n,a]of fs){
@@ -180,10 +181,11 @@ $('file').addEventListener('change',e=>{load(e.target.files[0]);e.target.value='
 ['dragover','drop'].forEach(n=>$('view').addEventListener(n,e=>{e.preventDefault();if(n=='drop')load(e.dataTransfer.files[0])}));
 $('rm').onclick=()=>{src=null;bakeBg();qp();$('img').hidden=true;$('empty').hidden=false};
 $('flip').onclick=()=>{flipped=!flipped;upd();qp()};
-function upd(){const t=$('ticket').style;t.setProperty('--paper',$('cp').value);t.setProperty('--ink',$('ci').value);t.setProperty('--accent',$('ca').value);t.setProperty('--dark',$('cd').value);
+let lp='#f3ebe2',ld='#2b2b31';
+function upd(){if(!rst){if($('csub').value==lp)$('csub').value=$('cp').value;if($('csbg').value==ld)$('csbg').value=$('cd').value}lp=$('cp').value;ld=$('cd').value;$('subtitle').style.color=$('csub').value;$('subtitle').style.background=$('csbg').value;const t=$('ticket').style;t.setProperty('--paper',$('cp').value);t.setProperty('--ink',$('ci').value);t.setProperty('--accent',$('ca').value);t.setProperty('--dark',$('cd').value);
 const n=$('name').value||'NAME';const F1=F[$('f1').value],F2=F[$('f2').value],F3=F[$('f3').value],bn=$('bigname').style;$('bigname').textContent=n;bn.fontFamily=F1[1];bn.fontWeight=F1[2];bn.fontSize=Math.max(50,Math.min(230,1000/n.length))*$('s1').value/100+'px';$('s1v').textContent=$('s1').value+'%';
 const sb=$('subtitle').style;sb.fontFamily=F2[1];sb.fontWeight=F2[2];sb.fontStyle=$('f2').value==0?'italic':'normal';sb.fontSize=$('s2').value+'px';$('s2v').textContent=$('s2').value+'px';
-$('desc').style.fontFamily=F3[1];$('desc').style.fontSize=$('s3').value+'px';$('s3v').textContent=$('s3').value+'px';bn.color=$('cn').value;$('tags').style.marginTop=$('sgap').value+'px';$('sgv').textContent=$('sgap').value+'px';document.querySelector('.info').style.bottom=$('ibt').value+'px';$('ibv').textContent=$('ibt').value+'px';rd();qs();
+$('desc').style.fontFamily=F3[1];$('desc').style.fontSize=$('s3').value+'px';$('s3v').textContent=$('s3').value+'px';bn.color=$('cn').value;const R=i=>$(i).value=='r';bn.left=R('an')?'auto':'18px';bn.right=R('an')?'24px':'auto';bn.top=48+ +$('ny').value+'px';$('nyv').textContent=$('ny').value;$('subtitle').style.alignSelf=R('as')?'flex-end':'flex-start';$('tags').style.alignSelf=R('at')?'flex-end':'flex-start';$('tags').style.justifyContent=R('at')?'flex-end':'flex-start';const sr=R('as')||R('at');$('stars').style.right=sr?'auto':'26px';$('stars').style.left=sr?'400px':'auto';rd();qs();
 $('subtitle').textContent=$('sub').value;$('subtitle').style.display=$('sub').value?'inline-block':'none';$('desc').textContent=$('descIn').value;$('desc').style.display=$('descIn').value?'inline-block':'none';
 $('tags').innerHTML='';$('tagIn').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,5).forEach(x=>{const e=document.createElement('span');e.textContent=x;$('tags').append(e)});
 bk();$('vtx').textContent=$('vt').value;$('b1').textContent=$('b2').textContent=$('band').value;
@@ -227,9 +229,11 @@ const m=x.measureText(b.textContent),a=m.fontBoundingBoxAscent||fs*.8,d=m.fontBo
 const p=document.createElement('canvas');p.width=w*S;p.height=h*S;const q=p.getContext('2d');q.scale(S,S);q.fillStyle=$('csh').value;const sty='small',sp0=7,sp=sty=='big'?sp0*2:sty=='small'?Math.max(3,sp0*.55):sp0;
 for(let yy=0,row=0;yy<h+sp;yy+=sp,row++){const off=row&1?sp/2:0;for(let xx=-sp;xx<w+sp;xx+=sp){const t=Math.min(1,(xx+yy)/(w+h)),r=sty=='big'?sp*.4:sty=='small'?sp*.34:sp*(.16+.36*t);q.beginPath();q.arc(xx+off,yy,r,0,6.283);q.fill()}}
 x.globalCompositeOperation='source-in';x.setTransform(1,0,0,1,0,0);x.drawImage(p,0,0);
-im.src=c.toDataURL('image/png');im.style.width=w+'px';im.style.height=h+'px';const dd=+$('shd').value;im.style.left=(18+dd)+'px';im.style.top=(48+dd)+'px';im.hidden=false}
+im.src=c.toDataURL('image/png');im.style.width=w+'px';im.style.height=h+'px';const dd=+$('shd').value;im.style.left=(b.offsetLeft+dd)+'px';im.style.top=(b.offsetTop+dd)+'px';im.hidden=false}
 const DK=[['spark','반짝이 별'],['dots','점 3×2'],['cross','+ + + 십자'],['hatch','사선 줄무늬'],['chip','라벨 칩 1'],['chip2','라벨 칩 2'],['tiny','작은 문구'],['info','정보 패널'],['win','윈도우 창'],['check','체커 띠'],['brk','대괄호']];
 let D={spark:{on:1,x:300,y:52},dots:{on:1,x:338,y:318},cross:{on:1,x:560,y:44},hatch:{on:1,x:690,y:38},chip:{on:1,x:420,y:300},chip2:{on:1,x:420,y:334},tiny:{on:1,x:650,y:336},info:{on:0,x:340,y:90},win:{on:0,x:360,y:200},check:{on:0,x:380,y:360},brk:{on:0,x:320,y:80}};
+const AL={chip:[[420,300],[30,300]],chip2:[[420,334],[30,334]],tiny:[[650,336],[215,336]]};
+['as','at'].forEach(i=>$(i).addEventListener('input',()=>{const n=$('as').value=='r'&&$('at').value=='r'?1:0;for(const k in AL){const a=AL[k][1-n],b=AL[k][n];if(D[k].x==a[0]&&D[k].y==a[1]){D[k].x=b[0];D[k].y=b[1]}}rd()}));
 const E=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function dh(k){switch(k){
 case'spark':return `<div style="position:relative;width:70px;height:64px;font-size:34px;line-height:1;color:var(--paper);text-shadow:-2px 0 var(--ink),2px 0 var(--ink),0 -2px var(--ink),0 2px var(--ink)"><span style="position:absolute;left:0;top:14px">✦</span><span style="position:absolute;left:38px;top:-4px;font-size:18px">✦</span><span style="position:absolute;left:40px;top:30px;font-size:24px">✦</span></div>`;
